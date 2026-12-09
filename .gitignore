@@ -1,1 +1,11 @@
 emb/
+emb/
+build/
+tp3/**/db/
+tp3/**/incremental_db/
+tp3/**/*.sof
+emb/
+build/
+tp3/**/db/
+tp3/**/incremental_db/
+tp3/**/*.sof
