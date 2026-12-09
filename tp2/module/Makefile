@@ -1,4 +1,4 @@
-obj-m:=hello.o
+obj-m:=hello.o led.o led_timer.o led_proc.o
 KERNEL_SOURCE=../../emb/linux-socfpga
 CFLAGS_MODULE=-fno-pic
 

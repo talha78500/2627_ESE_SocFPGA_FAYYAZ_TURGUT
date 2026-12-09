@@ -1,0 +1,1 @@
+savedcmd_led_proc.ko := /home/tp-soc-fgpa/2627_ESE_SocFPGA_FAYYAZ_TURGUT/emb/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-ld -r -EL -z noexecstack --no-warn-rwx-segments --build-id=sha1  -T /home/tp-soc-fgpa/2627_ESE_SocFPGA_FAYYAZ_TURGUT/emb/linux-socfpga/scripts/module.lds -o led_proc.ko led_proc.o led_proc.mod.o .module-common.o
