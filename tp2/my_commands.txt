@@ -1,0 +1,870 @@
+    1  ping 8.8.8.8
+    2  exit
+    3  mkdir emb
+    4  cd emb
+    5  cd ..
+    6  rm emb
+    7  rm dir emb
+    8  rm -rf emb
+    9  git clone https://github.com/talha78500/2627_ESE_SocFPGA_FAYYAZ_TURGUT.git
+   10  git status
+   11  pwd
+   12  ls
+   13  cd 2627_ESE_SocFPGA_FAYYAZ_TURGUT
+   14  mkdir emb
+   15  cd emb
+   16  cd ..
+   17  echo "emb/" >> .gitignore
+   18  cd emb
+   19  cp -r ~/Documents/assets_tp_linux/* .
+   20  #wget https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-l~
+   21  #wget https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-l
+   22  tar -xvf arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+   23  #wget https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-l
+   24  tar -xvf arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+   25  #wget https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-l
+   26  tar -xvf arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+   27  ls
+   28  cp -r ~/Documents/assets_tp_linux/* .
+   29  mv assets_tp_linux/* .
+   30  rmdir assets_tp_linux
+   31  rm arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+   32  ls
+   33  export CROSS_COMPILE=$PWD/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
+   34  ${CROSS_COMPILE}gcc --version
+   35  ls
+   36  cd u-boot/
+   37  head -4 Makefile
+   38  grep -n "distro_bootcmd=" include/config_distro_bootcmd.h
+   39  grep -n "EXTRA_ENV_SETTINGS" include/configs/socfpga_common.h
+   40  nano +566 include/config_distro_bootcmd.h
+   41  make -C tools gen_eth_addr
+   42  ./tools/gen_eth_addr
+   43  gcc -o tools/gen_eth_addr tools/gen_eth_addr.c
+   44  ./tools/gen_eth_addr > ../mac.txt
+   45  cat ../mac.txt
+   46  nano +566 include/config_distro_bootcmd.h
+   47  nano +148 include/configs/socfpga_common.h
+   48  make ARCH=arm socfpga_de10_nano_defconfig
+   49  ls -l scripts/gcc-version.sh
+   50  ls arch/arm/cpu/armv7/ls102xa/
+   51  git status 2>&1 | head -15
+   52  ls
+   53  cd ..
+   54  ls -alh
+   55  cd emb/
+   56  ls -alh
+   57  cd u-boot/
+   58  ls
+   59  ls -alh
+   60  ls
+   61  cd ..
+   62  ls
+   63  his
+   64  history 
+   65  make -C tools gen_eth_addr
+   66  cd u-boot/
+   67  make -C tools gen_eth_addr
+   68  ls
+   69  cat Makefile 
+   70  make -C tools gen_eth_addr
+   71  cd tools/fwumdata_src/
+   72  ls
+   73  ls -alh
+   74  ls
+   75  cd ..
+   76  ls
+   77  cd ..
+   78  rm -rf u-boot/
+   79  git clone https://github.com/u-boot/u-boot.git
+   80  cd u-boot/
+   81  git checkout v2021.07
+   82  code .
+   83  ls
+   84  make -C tools gen_eth_addr
+   85  ./tools/gen_eth_addr 
+   86  make ARCH=arm socfpga_de10_nano_defconfig
+   87  make ARCH=arm menuconfig
+   88  make ARCH=arm -j 8
+   89  cd ..
+   90  #git clone https://github.com/altera-opensource/linux-socfpga.git
+   91  cd linux-socfpga
+   92  #git branch -a
+   93  git checkout socfpga-7.0
+   94  make ARCH=arm socfpga_defconfig
+   95  make ARCH=arm menuconfig
+   96  history
+   97  cd ..
+   98  rm -rf linux-socfpga/
+   99  git clone https://github.com/altera-opensource/linux-socfpga.git
+  100  cd linux-socfpga
+  101  git branch -a
+  102  git checkout socfpga-7.0
+  103  make ARCH=arm socfpga_defconfig
+  104  make ARCH=arm menuconfig
+  105  make ARCH=arm -j 8
+  106  cd ..
+  107  sudo mkdir rootfs
+  108  sudo debootstrap --arch=armhf --foreign trixie rootfs
+  109  sudo chroot rootfs /bin/bash -i
+  110  cd ..
+  111  pwd
+  112  ls
+  113  git init 
+  114  git add .
+  115  git commit -m  "First commit TP1 in process"
+  116  --global user.email "iprahim.turgut@ensea.fr"
+  117  git config --global user.email "iprahim.turgut@ensea.fr"
+  118  git config -- global user.name "IprahimTurgut1"
+  119  git commit -m  "First commit TP1 in process"
+  120  --global
+  121  git config -- global user.name "Iprahim Turgut"
+  122  git config --global user.email "iprahim.turgut@ensea.fr"
+  123  git config --global user.name "IprahimTurgut1"
+  124  git commit -m  "First commit TP1 in process"
+  125  git push 
+  126  git push
+  127  git remote set-url origin git@github.com:talha78500/2627_ESE_SocFPGA_FAYYAZ_TURGUT.git
+  128  ssh -T git@github.com
+  129  git push
+  130  [200~cat ~/.ssh/id_ed25519.pub
+  131  ~cat ~/.ssh/id_ed25519.pub
+  132  cat ~/.ssh/id_ed25519.pub
+  133  ssh-keygen -t ed25519 -C "iprahim.turgut@ensea.fr"
+  134  cat ~/.ssh/id_ed25519.pub
+  135  git remote set-url origin git@github.com:talha78500/2627_ESE_SocFPGA_FAYYAZ_TURGUT.git
+  136  ssh -T git@github.com
+  137  git commit -m "First commit TP1 in process"
+  138  git status
+  139  git push 
+  140  cd ~/2627_ESE_SocFPGA_FAYYAZ_TURGUT
+  141  mkdir -p modifs_uboot
+  142  cp emb/u-boot/include/config_distro_bootcmd.h modifs_uboot/
+  143  cp emb/u-boot/include/configs/socfpga_common.h modifs_uboot/
+  144  git add modifs_uboot
+  145  git commit -m "TP1 : fichiers U-Boot modifiés"
+  146  git push
+  147  mkdir -p build
+  148  cp emb/u-boot/u-boot-with-spl.sfp build/
+  149  # plus tard, après le noyau :
+  150  # cp emb/linux-socfpga/arch/arm/boot/zImage build/
+  151  git add build && git commit -m "binaires compilés" && git push
+  152  cd..
+  153  cd ..
+  154  ls
+  155  pwsd
+  156  pwd
+  157  ip a
+  158  cd \home\tp-soc-fgpa\2627_ESE_SocFPGA_FAYYAZ_TURGUT
+  159  cd /home/tp-soc-fgpa/2627_ESE_SocFPGA_FAYYAZ_TURGUT
+  160  ls
+  161  cd emb
+  162  history
+  163  ls
+  164  sudo chroot rootfs /bin/bash -i
+  165  cd rootfs
+  166  sudo tar -cjpf ../rootfs.tar.bz2 .
+  167  cd ..
+  168  mkdir sdcard
+  169  cd sdcard/
+  170  sudo dd if=/dev/zero of=sdcard.img bs=2G count=1
+  171  sudo losetup --show -f sdcard.img
+  172  sudo fdisk /dev/loopX
+  173  sudo fdisk /dev/loop33
+  174  ls /dev/loopX*
+  175  ls /dev/loop33
+  176  sudo partprobe /dev/loop33
+  177  ls /dev/loop33
+  178  ls /dev/loop33*
+  179  sudo mkfs -t vfat /dev/loopXp1
+  180  sudo mkfs -t vfat /dev/loop33p1
+  181  sudo mkfs.ext4 /dev/loop33p2
+  182  sudo dd if=../u-boot/u-boot-with-spl.sfp of=/dev/loop33p3 bs=64k seek=0 oflag=sync
+  183  mkdir -p fat
+  184  sudo mount /dev/loop33p1 fat
+  185  sudo cp ../linux-socfpga/arch/arm/boot/zImage fat
+  186  sudo cp ../linux-socfpga/arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dtb fat
+  187  echo "LABEL Linux Default" > extlinux.conf
+  188  echo "    KERNEL ../zImage" >> extlinux.conf
+  189  echo "    FDT ../socfpga_cyclone5_de0_nano_soc.dtb" >> extlinux.conf
+  190  echo "    APPEND root=/dev/mmcblk0p2 rw rootwait earlyprintk console=ttyS0,115200n8" >> extlinux.conf
+  191  sudo mkdir -p fat/extlinux
+  192  sudo cp extlinux.conf fat/extlinux
+  193  sudo umount fat
+  194  mkdir -p ext4
+  195  sudo mount /dev/loop33p2 ext4
+  196  cd ext4
+  197  sudo tar -xvf ../../rootfs.tar.bz2
+  198  cd ..
+  199  sudo umount ext4
+  200  lsblk
+  201  sudo umount /dev/sdb1
+  202  sudo dd if=sdcard.img of=/dev/sdb bs=64K status=progress oflag=sync
+  203  sync
+  204  minicom -D/dev/ttyUSB0
+  205  root
+  206  minicom -D/dev/ttyUSB0
+  207  root
+  208  minicom -D /dev/ttyUSB0
+  209  root
+  210  ls /dev/ttyUSB*
+  211  sudo minicom -D /dev/ttyUSB0
+  212  cd ..
+  213  ls
+  214  cd linux-socfpga/
+  215  linux-socfpga/arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  216  cd ..
+  217  linux-socfpga/arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  218  cat linux-socfpga/arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  219  grep -n "#include" linux-socfpga/arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5.dtsi
+  220  grep -n -B4 "portb:" linux-socfpga/arch/arm/boot/dts/intel/socfpga/socfpga.dtsi
+  221  grep -n -B10 "portb:" linux-socfpga/arch/arm/boot/dts/intel/socfpga/socfpga.dtsi
+  222  echo none > /sys/class/leds/hps_led0/trigger
+  223  sudo minicom -D /dev/ttyUSB0
+  224  sudo losetup -d /dev/loop33
+  225  cd ~/2627_ESE_SocFPGA_FAYYAZ_TURGUT
+  226  mkdir -p build
+  227  cp emb/u-boot/u-boot-with-spl.sfp emb/linux-socfpga/arch/arm/boot/zImage build/
+  228  git add tp2 build
+  229  git status
+  230  git commit -m "TP1 fini + TP2 : LED (write, mmap) et premier module"
+  231  git push
+  232  ping 8.8.8.8
+  233  cd ~/2627_ESE_SocFPGA_FAYYAZ_TURGUT/emb
+  234  xport CROSS_COMPILE=$PWD/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
+  235  export CROSS_COMPILE=$PWD/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
+  236  export ARCH=arm
+  237  mkdir -p ../tp2/module
+  238  cd ../tp2/module
+  239  CFLAGS_MODULE=-fno-pic
+  240  ls
+  241  cd ..
+  242  ls
+  243  cd module/
+  244  cat > hello.c << 'EOF'
+  245  #include <linux/module.h>
+  246  #include <linux/init.h>
+  247  #include <linux/kernel.h>
+  248  static int __init hello_init(void)
+  249  {
+  250      pr_info("Hello world!\n");
+  251      return 0;
+  252  }
+  253  static void __exit hello_exit(void)
+  254  {
+  255      pr_info("Bye bye...\n");
+  256  }
+  257  module_init(hello_init);
+  258  module_exit(hello_exit);
+  259  MODULE_LICENSE("GPL");
+  260  EOF
+  261  cat hello.c
+  262  printf 'obj-m := hello.o\nKDIR := ../../emb/linux-socfpga\nCFLAGS_MODULE=-fno-pic\n\nall:\n\t$(MAKE) -C $(KDIR) M=$(CURDIR) modules\n\nclean:\n\t$(MAKE) -C $(KDIR) M=$(CURDIR) clean\n' > Makefile
+  263  cat Makefile
+  264  echo $ARCH
+  265  echo $CROSS_COMPILE
+  266  make
+  267  ls -l hello.ko
+  268  printf 'obj-m:=hello.o\nKERNEL_SOURCE=../../emb/linux-socfpga\nCFLAGS_MODULE=-fno-pic\n\nall:\n\tmake -C $(KERNEL_SOURCE) M=$(PWD) modules\nclean:\n\tmake -C $(KERNEL_SOURCE) M=$(PWD) clean\ninstall:\n\tmake -C $(KERNEL_SOURCE) M=$(PWD) install\n' > Makefile
+  269  cat Makefile
+  270  make clean
+  271  make
+  272  ls -l hello.ko
+  273  file hello.ko
+  274  scp hello.ko root@169.254.24.156:/root/
+  275  ping -c 3 169.254.24.156
+  276  ip route
+  277  ping 10.112.255.250
+  278  ls
+  279  find -name "emb"
+  280  cd /
+  281  mkdir SocFPGA_IS_FADE_MBASSI
+  282  sudo mkdir SocFPGA_IS_FADE_MBASSI
+  283  cd SocFPGA_IS_FADE_MBASSI/
+  284  yay -S minicom ncurses flex bison openssl dkms libelf systemd-libs pciutils libmpc autoconf bc
+  285  sudo apt install libncurses-dev flex bison openssl libssl-dev dkms libelf-dev libudev-dev libpci-dev libiberty-dev libmpc-dev libgmp3-dev autoconf bc
+  286  yay -S extra/debootstrap extra/qemu-user-static extra/qemu-user-static-binfmt
+  287  mkdir emb
+  288  cd emb
+  289  mkdir emb
+  290  sudo mkdir emb
+  291  cd emb
+  292  touch .gitignore
+  293  sudo touch .gitignore
+  294  ls
+  295  ls -a
+  296  [200~#wget https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+  297  tar -xvf arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+  298  rm arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
+  299  export CROSS_COMPILE=$PWD/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-~
+  300  $
+  301  echo $
+  302  git clone https://github.com/u-boot/u-boot.git
+  303  sudo git clone https://github.com/u-boot/u-boot.git
+  304  [200~cd u-boot
+  305  #git tag
+  306  cd u-boot
+  307  git tag
+  308  [200~cd u-boot
+  309  #git tag
+  310  cd u-boot
+  311  	git config --global --add safe.directory /SocFPGA_IS_FADE_MBASSI/emb/u-boot
+  312  git checkout v2021.07
+  313  sudo git checkout v2021.07
+  314  cd ..
+  315  find -name "config_distro_bootcmd.h"
+  316  cd ..
+  317  cd u-boot/include/config_distro_bootcmd.h
+  318  cd u-boot/include
+  319  cd /u-boot/include
+  320  cd emb
+  321  cd /u-boot/include
+  322  cd u-boot/include
+  323  vim config_distro_bootcmd.h
+  324  nano config_distro_bootcmd.h
+  325  find -name "rootfs"
+  326  find -name "linux"
+  327  cd linux-socfpga/etc
+  328  ls
+  329  touch NOT_TO_FORGET.txt
+  330  sudo touch NOT_TO_FORGET.txt
+  331  nano NOT_TO_FORGET.txt 
+  332  sudo nano NOT_TO_FORGET.txt 
+  333  cd emb/u-boot/include/configs
+  334  sudo nano socfpga_common.h
+  335  cd
+  336  cd /SocFPGA_IS_FADE_MBASSI/emb
+  337  make ARCH=arm socfpga_de10_nano_defconfig
+  338  find -name socfpga_de10_nano_defconfig
+  339  cd ./u-boot/configs/socfpga_de10_nano_defconfig
+  340  find name "custom_leds.rbf"
+  341  find -name "custom_leds.rbf"
+  342  find -name "custom_led.rbf"
+  343  scp custom_led.rbf root@10.112.1.128:~
+  344  ls -l
+  345  chmod -r 777 cdrom
+  346  sudo chmod -r 777 cdrom
+  347  sudo chmod -R 777 cdrom
+  348  find -name "led_pio"
+  349  mkdir -p DE10_NANO_SoC_GHRD/ip/custom_leds
+  350  touch DE10_NANO_SoC_GHRD/ip/custom_leds/custom_leds.vhd
+  351  cd DE10_NANO_SoC_GHRD/ip/custom_leds
+  352  code .
+  353  cd
+  354  cd emb
+  355  mkdir -p hps_fpga
+  356  cd hps_fpga/
+  357  touch blink_leds.c
+  358  code .
+  359  minicom -D /dev/ttyUSB0
+  360  sudo minicom -D /dev/ttyUSB0
+  361  ssh root@10.112.1.128
+  362  git clone https://github.com/Nameless0l/tp-socfpga.git
+  363  cd tp-socfpga/
+  364  bash tp1.sh all
+  365  lsbblk
+  366  lsblk
+  367  bash tp1.sh flash /dev/sdb
+  368  find /opt /usr/local "$HOME" -type f -path "*quartus/bin/quartus" 2>/dev/null
+  369  /opt/altera_lite/25.1std/quartus/bin/quartus &
+  370  cd tp3/
+  371  ls
+  372  cd blink/
+  373  l
+  374  code .
+  375  ls
+  376  cd db/
+  377  ls
+  378  cd ..
+  379  ls
+  380  cd output_files/
+  381  ls
+  382  scp blink.rbf root@10.112.1.128:~
+  383  cd ~/tp-socfpga/
+  384  cls
+  385  clear
+  386  bash tp2.sh build
+  387  bash tp2.sh deploy 10.12.1.128
+  388  bash tp2.sh deploy 10.112.1.128
+  389  cd /root/tp2
+  390  cls
+  391  ls
+  392  cd tp2/
+  393  ls
+  394  git pull
+  395  cls
+  396  clear
+  397  quartus &
+  398  kill 76841
+  399  clear
+  400  ssh root@10.112.1.128
+  401  ls
+  402  find -name "sdcard"
+  403  cd
+  404  cd /SocFPGA_IS_FADE_MBASSI/emb/u-boot/include
+  405  sudo nano config_distro_bootcmd.h
+  406  cd ..
+  407  make -C tools gen_eth_addr
+  408  ./tools/gen_eth_addr
+  409  cd tools
+  410  ls
+  411  make -C gen_eth_addr
+  412  cd ..
+  413  make -C tools gen_eth_addr
+  414  sudo make -C tools gen_eth_addr
+  415  ./tools/gen_eth_addr
+  416  cd ..
+  417  cd ~/emb/
+  418  ls
+  419  clear
+  420  ls
+  421  mkdir blink
+  422  ls
+  423  quartus
+  424  cd linux-socfpga/
+  425  cd arch/arm/boot/dts/intel/socfpga
+  426  cp socfpga_cyclone5_de0_nano_soc.dts socfpga_cyclone5_de0_nano_soc_orig.dts
+  427  code .
+  428  cd; cd /emb
+  429  cd /emb
+  430  cd /
+  431  cd emb
+  432  ls
+  433  cd
+  434  ls
+  435  cd emb
+  436  cd linux-socfpga/
+  437  make ARCH=arm dtbs
+  438  cd
+  439  cd /
+  440  ls
+  441  cd home
+  442  ls
+  443  cd
+  444  ls
+  445  cd Desktop/
+  446  ls
+  447  cd
+  448  cd /
+  449  cd Desktop/
+  450  sudo cd Desktop/
+  451  cd
+  452  cd emb/linux-socfpga/
+  453  scp arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dtb root@10.112.1.128:~
+  454  cd ..
+  455  sudo mkdir -p cdrom
+  456  mv /home/tp-soc-fgpa/Downloads/DE10-Nano_v.1.1.0_HWrevE_SystemCD.zip cdrom
+  457  sudo mv /home/tp-soc-fgpa/Downloads/DE10-Nano_v.1.1.0_HWrevE_SystemCD.zip cdrom
+  458  cd cdrom
+  459  unzip *.zip
+  460  sudo unzip *.zip
+  461  cp -r cdrom/Demonstrations/SoC_FPGA/DE10_NANO_SoC_GHRD .
+  462  cp -r Demonstrations/SoC_FPGA/DE10_NANO_SoC_GHRD .
+  463  sudo cp -r Demonstrations/SoC_FPGA/DE10_NANO_SoC_GHRD .
+  464  cp Demonstrations
+  465  cd Demonstrations
+  466  ls -l
+  467  find -name "embedded"
+  468  find -name "20.1"
+  469  /opt/intelFPGA/20.1/embedded/embedded_command_shell.sh
+  470  sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  471  cp hps_0.h ../hps_fpga
+  472  exit
+  473  find -name "hps_0"
+  474  find -name "hps_0.h"
+  475  find -name "hps_fpga"
+  476  exit
+  477  sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  478  clear
+  479  which sopc-create-header-files
+  480  whereis sopc-create-header-files
+  481  cd
+  482  whereis sopc-create-header-files
+  483  which sopc-create-header-files
+  484  cd /emb/DE10_NANO_SoC_GHRD
+  485  cd emb/DE10_NANO_SoC_GHRD
+  486  export PATH="$QUARTUS_ROOTDIR/sopc_builder/bin:$QUARTUS_ROOTDIR/bin:$PATH"
+  487  $PATH
+  488  sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  489  cp hps_0.h ../hps_fpga
+  490  exit
+  491  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  492  sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  493  nano ~/.bashrc
+  494  source ~/.bashrc
+  495  sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  496  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  497  sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  498  /opt/intelFPGA/20.1/embedded/embedded_command_shell.sh sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  499  nano ~/.bashrc
+  500  source ~/.bashrc
+  501  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh 
+  502  sopc-create-header-files soc_system.sopcinfo --single hps_0.h --module hps_0
+  503  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  504  ls
+  505  find -name "sopc-create-header-files"
+  506  $QUARTUS_ROOTDIR
+  507  nano ~/.bashrc
+  508  source ~/.bashrc
+  509  $QUARTUS_ROOTDIR
+  510  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  511  opt/altera_lite/25.1/embedded/embedded_command_shell.sh
+  512  /opt/intelFPGA/20.1/embedded/embedded_command_shell.sh
+  513  opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  514  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  515  /opt/intelFPGA/20.1/embedded/embedded_command_shell.sh
+  516  cd
+  517  /opt/intelFPGA/20.1/embedded/embedded_command_shell.sh
+  518  cd /
+  519  /opt/intelFPGA/20.1/embedded/embedded_command_shell.sh
+  520  sopc2dts --input soc_system.sopcinfo --output soc_system.dts --type dts --board soc_system_board_info.xml --board hps_common_board_info.xml --bridge-removal all --clocks
+  521  exit
+  522  nano custom_leds_hw.tcl
+  523  /opt/altera_lite/25.1std/quartus/bin/quartus &
+  524  /opt/intelFPGA/20.1/embedded/embedded_command_shell.sh
+  525  sopc2dts --input soc_system.sopcinfo --output soc_system.dts --type dts --board soc_system_board_info.xml --board hps_common_board_info.xml --bridge-removal all --clocks
+  526  exit
+  527  sopc2dts --input soc_system.sopcinfo --output soc_system.dts --type dts --board soc_system_board_info.xml --board hps_common_board_info.xml --bridge-removal all --clocks
+  528  exit
+  529  mkdir qsys_headers
+  530  sopc-create-header-files soc_system.sopcinfo --output-dir qsys_headers
+  531  $QUARTUS_ROOTDIR
+  532  export PATH="$QUARTUS_ROOTDIR/sopc_builder/bin:$QUARTUS_ROOTDIR/bin:$PATH"
+  533  sopc-create-header-files soc_system.sopcinfo --output-dir qsys_headers
+  534  exit
+  535  ${CROSS_COMPILE}gcc blink_leds.c -o blink_leds
+  536  ssh root@10.112.1.8
+  537  ls
+  538  file blink_leds
+  539  echo ${CROSS_COMPILE}
+  540  export CROSS_COMPILE=/home/tp-soc-fgpa/emb/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
+  541  ${CROSS_COMPILE}gcc blink_leds.c -o blink_leds
+  542  ls
+  543  file blink_leds
+  544  vim ~/.bashrc 
+  545  ssh root@10.112.1.8
+  546  scp blink_leds.o root@10.112.1.8:~
+  547  scp blink_leds root@10.112.1.8:~
+  548  [200~/opt/intelFPGA/20.1/embedded/embedded_command_shell.sh
+  549  sopc2dts --input soc_system.sopcinfo --output soc_system.dts --type dts --board soc_system_board_info.xml --board hps_common_board_info.xml --bridge-removal all --clocks
+  550  cd ..
+  551  cd DE10_NANO_SoC_GHRD/
+  552  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  553  ls
+  554  nano soc_system.dts
+  555  /opt/altera_lite/20.1/embedded/embedded_command_shell.sh
+  556  cd qsys_headers/
+  557  ls
+  558  cat soc_system.h | grep -E -e "#define HPS_0_ARM_A9_0_" | grep -v -E -e "HPS_0_ARM_A9_0_HPS_0_" | grep -E -e "_BASE\s"
+  559  cat soc_system.h | grep -E -e "#define HPS_0_ARM_A9_0_" | grep -v -E -e "HPS_0_ARM_A9_0_HPS_0_" | grep -E -e "_SPAN\s"
+  560  source ~/emb/env.sh 
+  561  echo $CROSS_COMPILE 
+  562  clear
+  563  make
+  564  clear
+  565  scp button_counter.ko root@10.112.1.8:~
+  566  make
+  567  scp button_counter.ko root@10.112.1.8:~
+  568  ssh root@10.112.1.8
+  569  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  570  make ARCH=arm dtbs
+  571  git checkout .
+  572  bash ~/emb/env.sh 
+  573  nano ~/emb/env.sh 
+  574  git checkout .
+  575  make ARCH=arm dtbs
+  576  echo ${CROSS_COMPILE}
+  577  nano ~/emb/env.sh 
+  578  ls
+  579  git bransh
+  580  git branch
+  581  git status
+  582  source ~/emb/env.sh 
+  583  echo $CROSS_COMPILE
+  584  ls . config
+  585  make ARCH=arm olddefconfig
+  586  make ARCH=arm dtbs
+  587  scp arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dtb root@10.112.1.8:~
+  588  cd ..
+  589  mkdir -p driver_leds
+  590  cd driver_leds
+  591  TOUCH driver_leds.c
+  592  touch driver_leds.c
+  593  code ;
+  594  code .
+  595  touch Makefile
+  596  code ;
+  597  code .
+  598  export CROSS_COMPILE=$PWD/../arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
+  599  export ARCH=arm
+  600  make
+  601  ls
+  602  scp driver_leds.ko root@10.112.1.8:~
+  603  cd ..
+  604  cd linux-socfpga/
+  605  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  606  make ARCH=arm dtbs
+  607  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  608  scp arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dtb root@10.112.1.8:~
+  609  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  610  ls
+  611  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dtb 
+  612  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  613  cd
+  614  cd /home/tp-soc-fgpa/emb/
+  615  cd DE10_NANO_SoC_GHRD/
+  616  nano soc_system.dts
+  617  /opt/altera_lite/25.1std/quartus/bin/quartus &
+  618  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  619  cd ..
+  620  cd linux-socfpga/
+  621  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  622  make ARCH=arm dtbs
+  623  scp arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dtb root@10.112.1.8:~
+  624  cd ~/emb/
+  625  cls
+  626  clear -x
+  627  mkdir -p button_counter
+  628  cls
+  629  code .
+  630  clear
+  631  cd ..
+  632  cd linux-socfpga/
+  633  nano arch/arm/boot/dts/intel/socfpga/socfpga_cyclone5_de0_nano_soc.dts
+  634  cd..
+  635  cd ..
+  636  cd DE10_NANO_SoC_GHRD/
+  637  ls
+  638  cd ..
+  639  touch button_pio_data.txt
+  640  code .
+  641  cd ~/2627_ESE_SocFPGA_FAYYAZ_TURGUT/emb
+  642  export CROSS_COMPILE=$PWD/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
+  643  export ARCH=arm
+  644  cd ../tp2/module
+  645  cat > led.c << 'EOF'
+#include <linux/module.h>
+#include <linux/init.h>
+#include <linux/io.h>
+
+#define GPIO1_BASE  0xFF709000
+#define GPIO1_SIZE  0x1000
+#define GPIO_DR     0x00        /* registre de données */
+#define GPIO_DDR    0x04        /* registre de direction */
+#define LED_BIT     (1 << 24)
+
+static void __iomem *gpio;
+
+static int __init led_init(void)
+{
+    gpio = ioremap(GPIO1_BASE, GPIO1_SIZE);
+    if (!gpio)
+        return -ENOMEM;
+
+    writel(readl(gpio + GPIO_DDR) | LED_BIT, gpio + GPIO_DDR);  /* sortie */
+    writel(readl(gpio + GPIO_DR)  | LED_BIT, gpio + GPIO_DR);   /* LED ON */
+    pr_info("LED allumee\n");
+    return 0;
+}
+
+static void __exit led_exit(void)
+{
+    writel(readl(gpio + GPIO_DR) & ~LED_BIT, gpio + GPIO_DR);  /* LED OFF */
+    iounmap(gpio);
+    pr_info("LED eteinte\n");
+}
+
+module_init(led_init);
+module_exit(led_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Allume la LED HPS au chargement, l'eteint au dechargement");
+EOF
+
+  646  sed -i 's/^obj-m:=hello.o/obj-m:=hello.o led.o/' Makefile
+  647  head -1 Makefile
+  648  make
+  649  ls *.ko
+  650  scp led.ko root@10.112.1.10:/root/
+  651  ip a show end0
+  652  ip a
+  653  ping -c 3 10.112.1.10
+  654  scp hello.ko led.ko root@10.112.1.10:/root/
+  655  cat > led_timer.c << 'EOF'
+#include <linux/module.h>
+#include <linux/init.h>
+#include <linux/io.h>
+#include <linux/timer.h>
+#include <linux/jiffies.h>
+
+#define GPIO1_BASE  0xFF709000
+#define GPIO1_SIZE  0x1000
+#define GPIO_DR     0x00
+#define GPIO_DDR    0x04
+#define LED_BIT     (1 << 24)
+
+static void __iomem *gpio;
+static struct timer_list led_timer;
+static int period_ms = 500;
+
+static void led_timer_cb(struct timer_list *t)
+{
+    u32 val = readl(gpio + GPIO_DR);
+    writel(val ^ LED_BIT, gpio + GPIO_DR);              /* inverse la LED */
+    mod_timer(&led_timer, jiffies + msecs_to_jiffies(period_ms));
+}
+
+static int __init led_init(void)
+{
+    gpio = ioremap(GPIO1_BASE, GPIO1_SIZE);
+    if (!gpio)
+        return -ENOMEM;
+
+    writel(readl(gpio + GPIO_DDR) | LED_BIT, gpio + GPIO_DDR);
+
+    timer_setup(&led_timer, led_timer_cb, 0);
+    mod_timer(&led_timer, jiffies + msecs_to_jiffies(period_ms));
+    pr_info("LED timer demarre (%d ms)\n", period_ms);
+    return 0;
+}
+
+static void __exit led_exit(void)
+{
+    timer_delete_sync(&led_timer);                      /* supprime le timer */
+    writel(readl(gpio + GPIO_DR) & ~LED_BIT, gpio + GPIO_DR);
+    iounmap(gpio);
+    pr_info("LED timer arrete\n");
+}
+
+module_init(led_init);
+module_exit(led_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Clignotement de la LED HPS avec un timer");
+EOF
+
+  656  sed -i 's/^obj-m:=hello.o led.o/obj-m:=hello.o led.o led_timer.o/' Makefile
+  657  make
+  658  scp led_timer.ko root@10.112.1.10:/root/
+  659  cat > led_proc.c << 'EOF'
+#include <linux/module.h>
+#include <linux/init.h>
+#include <linux/io.h>
+#include <linux/timer.h>
+#include <linux/jiffies.h>
+#include <linux/proc_fs.h>
+#include <linux/uaccess.h>
+#include <linux/kernel.h>
+
+#define GPIO1_BASE  0xFF709000
+#define GPIO1_SIZE  0x1000
+#define GPIO_DR     0x00
+#define GPIO_DDR    0x04
+#define LED_BIT     (1 << 24)
+
+static void __iomem *gpio;
+static struct timer_list led_timer;
+static int period_ms = 500;
+static struct proc_dir_entry *proc_entry;
+
+/* Q2 : paramètre pour choisir le nom du fichier /proc */
+static char *proc_name = "led_period";
+module_param(proc_name, charp, 0444);
+MODULE_PARM_DESC(proc_name, "Nom du fichier dans /proc");
+
+static void led_timer_cb(struct timer_list *t)
+{
+    writel(readl(gpio + GPIO_DR) ^ LED_BIT, gpio + GPIO_DR);
+    mod_timer(&led_timer, jiffies + msecs_to_jiffies(period_ms));
+}
+
+/* Q4 : read -> renvoie la période actuelle */
+static ssize_t period_read(struct file *f, char __user *ubuf,
+                           size_t count, loff_t *ppos)
+{
+    char buf[16];
+    int len = scnprintf(buf, sizeof(buf), "%d\n", period_ms);
+    return simple_read_from_buffer(ubuf, count, ppos, buf, len);
+}
+
+/* Q3 : write -> change la période */
+static ssize_t period_write(struct file *f, const char __user *ubuf,
+                            size_t count, loff_t *ppos)
+{
+    char buf[16];
+    long val;
+    int ret;
+
+    if (count >= sizeof(buf))
+        return -EINVAL;
+    if (copy_from_user(buf, ubuf, count))
+        return -EFAULT;
+    buf[count] = '\0';
+
+    ret = kstrtol(buf, 10, &val);
+    if (ret)
+        return ret;
+    if (val < 10 || val > 10000)        /* entre 10 ms et 10 s */
+        return -EINVAL;
+
+    period_ms = val;
+    mod_timer(&led_timer, jiffies + msecs_to_jiffies(period_ms));
+    pr_info("Nouvelle periode : %d ms\n", period_ms);
+    return count;
+}
+
+/* Q1 : opérations du fichier procfs */
+static const struct proc_ops period_ops = {
+    .proc_read  = period_read,
+    .proc_write = period_write,
+};
+
+static int __init led_init(void)
+{
+    gpio = ioremap(GPIO1_BASE, GPIO1_SIZE);
+    if (!gpio)
+        return -ENOMEM;
+    writel(readl(gpio + GPIO_DDR) | LED_BIT, gpio + GPIO_DDR);
+
+    timer_setup(&led_timer, led_timer_cb, 0);
+    mod_timer(&led_timer, jiffies + msecs_to_jiffies(period_ms));
+
+    proc_entry = proc_create(proc_name, 0666, NULL, &period_ops);
+    if (!proc_entry) {
+        timer_delete_sync(&led_timer);
+        iounmap(gpio);
+        return -ENOMEM;
+    }
+
+    pr_info("LED proc : /proc/%s (%d ms)\n", proc_name, period_ms);
+    return 0;
+}
+
+static void __exit led_exit(void)
+{
+    proc_remove(proc_entry);
+    timer_delete_sync(&led_timer);
+    writel(readl(gpio + GPIO_DR) & ~LED_BIT, gpio + GPIO_DR);
+    iounmap(gpio);
+    pr_info("LED proc arrete\n");
+}
+
+module_init(led_init);
+module_exit(led_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("LED HPS : periode reglable via procfs");
+EOF
+
+  660  sed -i 's/^obj-m:=\(.*\)/obj-m:=\1 led_proc.o/' Makefile
+  661  head -1 Makefile 
+  662  make
+  663  scp led_proc.ko root@10.112.1.10:/root/
+  664  cd ~/2627_ESE_SocFPGA_FAYYAZ_TURGUT/tp2
+  665  scp root@10.112.1.10:/root/led_write.c root@10.112.1.10:/root/led_mmap.c .
+  666  cd ~/2627_ESE_SocFPGA_FAYYAZ_TURGUT
+  667  git add tp2
+  668  git commit -m "TP2 : LED (write, mmap), modules hello, led, timer, procfs"
+  669  git push
+  670  history
+  671  history > my_commands.txt
