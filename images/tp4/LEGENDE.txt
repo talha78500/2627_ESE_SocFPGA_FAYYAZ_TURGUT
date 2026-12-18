@@ -1,0 +1,45 @@
+TP4 - Captures (dossier images/tp4/)
+
+Étape 1 - Encodeurs
+tp4_e1_01_component_editor_analyse_echouee.png : Component Editor, 1re tentative. Interfaces vides, message "The top-level module does not contain any signals" (échec de l'analyse VHDL).
+tp4_e1_02_correction_vhdl93_case.png : correction du VHDL fourni pour VHDL-93. Le "case prev_ab & cur_ab" passe par une variable tr (lignes 69, 79, 80).
+tp4_e1_03_parametre_debounce_cycles.png : après une analyse réussie, le generic DEBOUNCE_CYCLES = 50000 est reconnu.
+tp4_e1_04_signaux_apres_analyse.png : signaux détectés (avs_read, avs_readdata, enc_a, enc_b, clk, reset_n), avant de les ranger dans les interfaces.
+tp4_e1_05_signaux_ranges_a_corriger.png : signaux rangés dans les interfaces avalon_slave_0, clock, encoder, reset. À corriger : noms et types de enc_a et enc_b, clock et reset associés.
+tp4_e1_06_composant_encoder_ok.png : composant encoder terminé. Interfaces avalon_slave_0 (read, readdata), clock, encoder (conduit enc_a->a, enc_b->b), reset (reset_n). Aucune erreur.
+tp4_e1_07_instance_avalon_encoder_0_non_connectee.png : composant avalon_encoder dans l'IP Catalog et instance avalon_encoder_0 ajoutée au système, pas encore connectée.
+tp4_e1_08_deux_encodeurs_sans_erreur.png : avalon_encoder_0 et avalon_encoder_1 ajoutés, conduits exportés (encoder_0, encoder_1 visibles dans la Hierarchy). Messages : 0 erreur (un seul warning, qui concerne la simulation HPS).
+tp4_e1_09_address_map_encodeurs.png : Address Map vue par hps_0.h2f_lw_axi_master (via mm_bridge_0) : avalon_encoder_0 en 0x6000-0x6003 et avalon_encoder_1 en 0x7000-0x7003, soit 0xFF206000 et 0xFF207000 côté ARM.
+tp4_e1_10_ports_generes_soc_system.png : après Generate HDL, soc_system.v expose les entrées encoder_0_a/b et encoder_1_a/b, et instancie encoder_avalon deux fois sur mm_interconnect_0.
+tp4_e1_11_toplevel_ports_doublon.png : grep des ports ENC_ dans le top-level. Les connexions sont bonnes (l.212-215), mais les 4 déclarations de ports apparaissent en double (l.30-33 et l.98-101) : à corriger.
+tp4_e1_12_toplevel_ports_ok.png : top-level corrigé. 4 ports ENC_ déclarés (l.84-87, avant LED) et reliés à encoder_0_a/b et encoder_1_a/b de soc_system (l.198-201).
+tp4_e1_13_pin_planner_broches_non_affectees.png : Pin Planner, 1re compilation. Les ENC_ n'ont pas de Location : le fitter les a placées au hasard (AF4, D11...) en 2.5 V. Les affectations du .qsf n'ont pas été prises en compte.
+tp4_e1_14_pin_planner_encodeurs_ok.png : Pin Planner après recompilation. ENC_LEFT_A/B en AF27/AF28 et ENC_RIGHT_A/B en AA26/AA13, 3.3-V LVTTL (Location = Fitter Location).
+tp4_e1_15_test_encodeurs_mmap.png : test en espace utilisateur (enc_test, mmap 0xFF200000 + 0x6000 / 0x7000). Les deux encodeurs sont indépendants, les deltas sont signés selon le sens de rotation, la remise à zéro à la lecture fonctionne.
+tp4_e1_16_devices_encoder_dt.png : après le nouveau .dtb, les deux devices ff206000.encoder et ff207000.encoder existent dans /sys/bus/platform/devices (pas encore de driver).
+tp4_e1_17_driver_encoder_ok.png : driver encoder.ko chargé. probe appelé 2 fois (ff206000 -> /dev/encoder0, ff207000 -> /dev/encoder1, mineurs 257 et 258). Lecture binaire avec od : 0 au repos, -34 et -40 après rotation.
+
+Étape 2 - HDMI
+tp4_e2_01_ports_hdmi_et_creation_pll.png : push de l'étape 1 (commit 2d834fb). Ports HDMI du top-level (HDMI_TX_CLK, HDMI_TX_D[23:0], DE/HS/VS, HDMI_TX_INT, HDMI_I2C_SCL/SDA). Fichiers du prof copiés dans ip/hdmi. Création de la PLL (PLL Intel FPGA IP).
+tp4_e2_02_parametres_pll.png : PLL Intel FPGA IP pll_hdmi, 50 MHz -> outclk0 74.25 MHz demandé (Integer-N, direct, sortie locked).
+tp4_e2_03_ports_pll_et_sorties_hdmi_libres.png : hdmi_top.vhd écrit. Les ports de pll_hdmi (refclk, rst, outclk_0, locked) correspondent au component. Aucune sortie HDMI n'est encore pilotée dans le top-level.
+tp4_e2_04_compilation_hdmi_ok.png : compilation réussie avec le bloc HDMI (13:40:01, 0 erreur). Total PLLs 1/6 : la PLL 74,25 MHz est implantée. Les 4 VHDL de ip/hdmi sont dans le projet.
+tp4_e2_05_mire_hdmi_720p.png : mire HDMI 720p60 vue par une carte de capture HDMI (VLC, v4l2:///dev/video0). R = x mod 256 (de gauche à droite), G = y mod 256 (de haut en bas), B = 0x80 : 5 tuiles de 256 px en largeur (1280 = 5 x 256), et une 3e rangée tronquée (720 = 2 x 256 + 208).
+
+Étape 3 - IP Sprites
+tp4_e3_01_composant_sprites_signaux_a_corriger.png : Component Editor du composant sprites, 1er rangement. À corriger : irq rangé dans le slave Avalon, faux signal irq_n, types des signaux du conduit vidéo (beginbursttransfer...).
+tp4_e3_02_instance_sprites_0.png : instance sprites_0 connectée (clk_0, reset, mm_bridge_0). À corriger : base 0x0000 en conflit avec custom_leds_0, IRQ 3 branchée sur l'ILC et pas sur hps_0.f2h_irq0, conduit video pas encore exporté.
+tp4_e3_03_sprites_base_8000_export.png : sprites_0 en 0x8000-0x87FF (verrouillé), conduit exporté sous le nom sprites_video. L'IRQ 3 n'est encore reliée qu'à l'ILC.
+tp4_e3_04_sprites_irq3_ok.png : sprites_0.irq reliée à hps_0.f2h_irq0 (IRQ 3 -> GIC SPI 43) et à l'ILC, comme button_pio. Système complet : base 0x8000, export sprites_video.
+tp4_e3_05_sprites_systeme_final.png : système final. sprites_0.irq reliée uniquement à hps_0.f2h_irq0 (IRQ 3), connexion à l'ILC retirée (plage 0..2), base 0x8000-0x87FF, export sprites_video. 0 erreur.
+tp4_e3_06_toplevel_cable_sprites.png : nouveau hdmi_top.vhd (pix_rgb_i) en place, top-level modifié par patch_toplevel.py. Fils vid_* déclarés (l.119-122), reliés à soc_system (sprites_video_*, l.208-213) et à u_hdmi (l.297-302).
+tp4_e3_07_compilation_sprites_ok.png : compilation réussie avec l'IP sprites (17:10:43, 0 erreur). ALMs : 5866/41910 (14 %, contre 8 % avant), 8940 registres, 1 PLL.
+tp4_e3_08_ecran_noir_apres_reboot.png : après le chargement du FPGA avec l'IP sprites, l'écran est noir (fond = 0 et aucun sprite visible au reset), comme attendu.
+tp4_e3_09_test_sprites_mmap.png : test de l'IP sprites (spr_test, mmap 0xFF208000). Fond bleu nuit (BG_COLOR), raquettes verte et rouge, 12 briques, balle blanche (sprite 15, devant tout) qui rebondit, avec un COMMIT à chaque frame.
+tp4_e3_10_driver_sprites_ok.png : driver sprites.ko. probe OK (irq Linux 49) -> /dev/sprites (crw-rw-rw-). Un read bloquant renvoie le numéro de frame (1353 puis 2041). /proc/interrupts : GIC-0 75 Level ff208000.sprites (75 = SPI 43 + 32).
+
+Étape 4 - Jeu
+tp4_e4_01_compilation_64_sprites.png : compilation avec N_SPRITES = 64 (17:55:47, 0 erreur). ALMs : 12783/41910 (31 %, contre 14 % avec 16 sprites), 20176 registres.
+tp4_e4_02_timing_64_sprites_echec.png : Setup Summary avec 64 sprites. Horloge pixel : slack -5,593 ns (TNS -12245) ; FPGA_CLK1_50 : -5,458 ns. Le timing ne passe pas : chemins entre domaines d'horloge non déclarés asynchrones, et priorité sur 64 sprites trop longue pour 74,25 MHz (13,47 ns).
+tp4_e4_03_timing_64_sprites_ok.png : après correction (rendu en 3 étages + set_clock_groups -asynchronous), tous les slacks sont positifs : horloge pixel +3,188 ns, FPGA_CLK1_50 +6,798 ns, TNS 0. Le design à 64 sprites tient à 74,25 MHz.
+tp4_e4_04_jeu_64_sprites.png : le casse-briques 2 joueurs sur l'IP à 64 sprites : briques, balle, raquettes et scores s'affichent, 0 frame manquée.
